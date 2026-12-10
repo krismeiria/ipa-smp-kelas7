@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Latihan IPA SMP Kelas 7 — SI Teja</title>
+<style>
+:root{
+  --bg:#0d0d24;
+  --card:#14143a;
+  --text:#fff;
+  --soft:#a0a0c0;
+  --gold:#f5c518;
+  --orange:#FFB74D;
+  --green:#66BB6A;
+  --red:#e53935;
+  --purple:#CE93D8;
+  --blue:#64B5F6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-image:radial-gradient(circle,#ffffff08 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
+.screen{display:none;padding:16px;max-width:640px;margin:0 auto;position:relative;z-index:1;min-height:100vh}
+.screen.active{display:block}
+h1{font-size:24px;font-weight:800;text-align:center;padding:20px 0 4px}
+h1 span{color:var(--gold)}
+.subtitle{text-align:center;color:var(--soft);font-size:13px;margin-bottom:20px}
+/* Topic Grid */
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topic-grid.wide{grid-template-columns:1fr}
+.topic-card{background:var(--card);border:1px solid #ffffff15;border-radius:14px;padding:16px;cursor:pointer;transition:all 0.2s;position:relative}
+.topic-card:active{transform:scale(0.97)}
+.topic-card .emoji{font-size:28px;margin-bottom:6px}
+.topic-card .name{font-size:14px;font-weight:700}
+.topic-card .count{font-size:11px;color:var(--soft);margin-top:4px}
+.topic-card .tag{position:absolute;top:8px;right:8px;font-size:9px;background:var(--gold);color:#000;padding:2px 6px;border-radius:6px;font-weight:700}
+/* Level Buttons */
+.level-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0}
+.level-btn{background:var(--card);border:2px solid #ffffff15;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;transition:all 0.2s}
+.level-btn:active{transform:scale(0.95)}
+.level-btn .icon{font-size:24px}
+.level-btn .lbl{font-size:13px;font-weight:700;margin-top:4px}
+.level-btn .desc{font-size:10px;color:var(--soft);margin-top:2px}
+.level-btn.pemula{border-color:#4CAF5066}
+.level-btn.menengah{border-color:#FFB74D66}
+.level-btn.lanjutan{border-color:#e5393566}
+.level-btn.pemula.selected{background:#1b3d1b;border-color:var(--green)}
+.level-btn.menengah.selected{background:#3d2e1b;border-color:var(--orange)}
+.level-btn.lanjutan.selected{background:#3d1b1b;border-color:var(--red)}
+/* Quiz Screen */
+#quizScreen .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#quizScreen .header .back{font-size:13px;color:var(--soft);cursor:pointer;padding:4px 8px}
+#quizScreen .header .info{font-size:12px;color:var(--soft)}
+.progress-bar{height:4px;background:#ffffff10;border-radius:2px;margin-bottom:20px;overflow:hidden}
+.progress-bar .fill{height:100%;background:var(--gold);border-radius:2px;transition:width 0.3s}
+.question-card{background:var(--card);border:1px solid #ffffff10;border-radius:14px;padding:20px;margin-bottom:16px}
+.question-card .badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;margin-bottom:10px}
+.badge.pemula{background:#4CAF5033;color:var(--green)}
+.badge.menengah{background:#FFB74D33;color:var(--orange)}
+.badge.lanjutan{background:#e5393533;color:var(--red)}
+.question-card .q{font-size:16px;line-height:1.6;font-weight:600;margin-bottom:16px}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{background:#ffffff08;border:2px solid #ffffff15;border-radius:12px;padding:14px 16px;cursor:pointer;font-size:14px;line-height:1.4;transition:all 0.2s;text-align:left;color:var(--text)}
+.option:active{transform:scale(0.98)}
+.option.selected{border-color:var(--blue);background:#1a3a6a}
+.option.correct{border-color:var(--green);background:#1b3d1b}
+.option.wrong{border-color:var(--red);background:#3d1b1b}
+.option.disabled{pointer-events:none;opacity:0.6}
+.explanation{background:#ffffff08;border-radius:12px;padding:14px;margin-top:12px;font-size:13px;line-height:1.5;color:var(--soft);display:none}
+.explanation.show{display:block}
+.explanation strong{color:var(--gold)}
+.btn-next{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px;transition:all 0.2s}
+.btn-next:disabled{opacity:0.3;cursor:not-allowed}
+.btn-next.ready{background:var(--gold);color:#000}
+/* Result Screen */
+.result-card{background:var(--card);border:1px solid #ffffff10;border-radius:14px;padding:24px;text-align:center;margin-bottom:16px}
+.result-card .score{font-size:56px;font-weight:900;color:var(--gold);line-height:1}
+.result-card .label{font-size:14px;color:var(--soft);margin-top:4px}
+.result-card .grade{font-size:18px;font-weight:700;margin-top:8px}
+.result-card .grade.A{color:var(--green)}
+.result-card .grade.B{color:var(--blue)}
+.result-card .grade.C{color:var(--orange)}
+.result-card .grade.D{color:var(--red)}
+.result-breakdown{margin-top:16px}
+.result-breakdown .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff08;font-size:13px}
+.result-breakdown .row:last-child{border:none}
+.result-breakdown .row .level{font-weight:600}
+.result-breakdown .row .val{color:var(--soft)}
+.btn-group{display:flex;gap:8px;margin-top:16px}
+.btn-group button{flex:1;padding:12px;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s}
+.btn-retry{background:var(--card);border:1px solid #ffffff15!important;color:var(--text);border:2px solid}
+.btn-home{background:var(--gold);color:#000}
+/* Review Screen */
+.review-item{background:var(--card);border:1px solid #ffffff08;border-radius:12px;padding:14px;margin-bottom:8px}
+.review-item .rq{font-size:14px;font-weight:600;margin-bottom:6px}
+.review-item .rq .rbadge{font-size:10px;padding:1px 6px;border-radius:4px;margin-left:6px}
+.review-item .rans{font-size:12px;color:var(--soft);margin-bottom:2px}
+.review-item .rans.correct{color:var(--green)}
+.review-item .rans.wrong{color:var(--red)}
+.review-item .rexp{font-size:12px;color:var(--soft);margin-top:4px;padding:8px;background:#ffffff08;border-radius:6px;display:none}
+.review-item .rexp.show{display:block}
+/* Utility */
+.text-center{text-align:center}
+.mt-8{margin-top:8px}
+.mt-16{margin-top:16px}
+.mb-16{margin-bottom:16px}
+.back-btn{display:inline-block;padding:8px 12px;color:var(--soft);font-size:13px;cursor:pointer;margin-bottom:8px}
+.back-btn:hover{color:var(--text)}
+.topic-title{font-size:20px;font-weight:800;margin-bottom:4px}
+.topic-sub{font-size:13px;color:var(--soft);margin-bottom:16px}
+@media(max-width:400px){
+  .topic-grid{gap:8px}
+  .topic-card{padding:12px}
+  .topic-card .emoji{font-size:22px}
+  .topic-card .name{font-size:12px}
+  .level-grid{gap:6px}
+  .level-btn{padding:10px 4px}
+  .level-btn .icon{font-size:20px}
+  .level-btn .lbl{font-size:11px}
+  .question-card .q{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HOME ===== -->
+<div id="homeScreen" class="screen active">
+  <h1>🧪 <span>IPA</span> SMP Kelas 7</h1>
+  <div class="subtitle">SI Teja · Kurikulum Merdeka · 3 Level</div>
+  <div class="topic-grid" id="topicGrid"></div>
+</div>
+
+<!-- ===== TOPIC ===== -->
+<div id="topicScreen" class="screen">
+  <div class="back-btn" onclick="goHome()">← Kembali</div>
+  <div class="topic-title" id="topicTitle"></div>
+  <div class="topic-sub" id="topicSub"></div>
+  <div class="level-grid" id="levelGrid"></div>
+  <div id="topicStats" style="margin-top:16px;font-size:13px;color:var(--soft);text-align:center"></div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="quizScreen" class="screen">
+  <div class="header">
+    <span class="back" onclick="confirmExit()">← Keluar</span>
+    <span class="info" id="quizInfo"></span>
+  </div>
+  <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+  <div id="questionArea"></div>
+</div>
+
+<!-- ===== RESULT ===== -->
+<div id="resultScreen" class="screen">
+  <div class="result-card">
+    <div class="score" id="resultScore">0</div>
+    <div class="label">dari <span id="resultTotal">0</span> soal</div>
+    <div class="grade" id="resultGrade">—</div>
+  </div>
+  <div class="result-breakdown" id="resultBreakdown"></div>
+  <div class="btn-group">
+    <button class="btn-retry" onclick="retryWrong()">🔁 Ulangi Salah</button>
+    <button class="btn-home" onclick="goHome()">🏠 Beranda</button>
+  </div>
+  <button class="btn-next" style="background:var(--card);color:var(--text);border:1px solid #ffffff15;margin-top:8px" onclick="showReview()">📋 Review Jawaban</button>
+  <div id="reviewArea" style="margin-top:12px"></div>
+</div>
+
+<script>
+// ============================================================
+// QUESTIONS — 7 Topics × 3 Levels (min 3 questions each)
+// ============================================================
+const QUESTIONS = [
+  // ============ 1. HAKIKAT ILMU SAINS DAN METODE ILMIAH ============
+  {
+    id:'sains1', topic:0, level:'pemula',
+    q:'Apa yang dimaksud dengan sains?',
+    options:[
+      'Ilmu yang mempelajari tentang angka dan hitungan',
+      'Ilmu yang mempelajari tentang bahasa dan sastra',
+      'Ilmu sistematis yang mempelajari fenomena alam melalui observasi dan eksperimen',
+      'Ilmu yang mempelajari tentang sejarah peradaban manusia'
+    ],
+    correct:2,
+    exp:'Sains (IPA) adalah ilmu sistematis yang mempelajari fenomena alam melalui observasi, eksperimen, dan analisis data untuk menghasilkan pengetahuan yang dapat diuji.'
+  },
+  {
+    id:'sains2', topic:0, level:'pemula',
+    q:'Alat ukur yang tepat untuk mengukur panjang meja adalah...',
+    options:['Mistar/penggaris','Termometer','Neraca','Stopwatch'],
+    correct:0,
+    exp:'Panjang diukur dengan mistar atau penggaris. Termometer untuk suhu, neraca untuk massa, stopwatch untuk waktu.'
+  },
+  {
+    id:'sains3', topic:0, level:'pemula',
+    q:'Satuan baku untuk massa dalam Sistem Internasional (SI) adalah...',
+    options:['Gram','Kilogram','Ons','Pound'],
+    correct:1,
+    exp:'Satuan SI untuk massa adalah kilogram (kg). Gram adalah turunan (1 kg = 1000 g). Ons dan pound bukan satuan SI.'
+  },
+  {
+    id:'sains4', topic:0, level:'pemula',
+    q:'Berikut ini yang termasuk besaran pokok adalah...',
+    options:['Luas','Volume','Kecepatan','Waktu'],
+    correct:3,
+    exp:'Waktu adalah salah satu dari 7 besaran pokok SI. Luas, volume, dan kecepatan adalah besaran turunan.'
+  },
+  {
+    id:'sains5', topic:0, level:'menengah',
+    q:'Urutan langkah-langkah metode ilmiah yang benar adalah...',
+    options:[
+      'Kesimpulan → Observasi → Hipotesis → Eksperimen → Analisis',
+      'Observasi → Hipotesis → Eksperimen → Analisis → Kesimpulan',
+      'Hipotesis → Observasi → Eksperimen → Kesimpulan → Analisis',
+      'Observasi → Eksperimen → Hipotesis → Analisis → Kesimpulan'
+    ],
+    correct:1,
+    exp:'Metode ilmiah: Observasi (mengamati) → Rumusan masalah → Hipotesis (dugaan sementara) → Eksperimen → Analisis data → Kesimpulan.'
+  },
+  {
+    id:'sains6', topic:0, level:'menengah',
+    q:'Dalam suatu percobaan, faktor yang sengaja diubah oleh peneliti disebut...',
+    options:['Variabel kontrol','Variabel terikat','Variabel bebas','Variabel acak'],
+    correct:2,
+    exp:'Variabel bebas (independent variable) adalah faktor yang sengaja diubah oleh peneliti untuk melihat pengaruhnya terhadap variabel terikat.'
+  },
+  {
+    id:'sains7', topic:0, level:'menengah',
+    q:'Seorang siswa mengukur suhu air mendidih dan mendapat 98°C, padahal seharusnya 100°C. Kesalahan ini kemungkinan disebabkan oleh...',
+    options:['Kesalahan paralaks','Termometer belum dikalibrasi','Air kurang mendidih','Kesalahan hitung'],
+    correct:1,
+    exp:'Perbedaan sistematis antara hasil ukur dan nilai sebenarnya menandakan termometer belum dikalibrasi dengan benar.'
+  },
+  {
+    id:'sains8', topic:0, level:'lanjutan',
+    q:'Seorang peneliti ingin menguji pengaruh pupuk terhadap pertumbuhan tanaman. Ia menanam 10 biji kacang di 2 pot: Pot A diberi pupuk, Pot B tidak. Setiap pot disiram dengan jumlah air yang sama dan diletakkan di tempat yang sama. Variabel terikat dalam percobaan ini adalah...',
+    options:['Pemberian pupuk','Jumlah air','Pertumbuhan tanaman','Jenis pot'],
+    correct:2,
+    exp:'Variabel terikat (dependent variable) adalah yang diukur sebagai hasil — yaitu pertumbuhan tanaman. Pupuk adalah variabel bebas, air dan tempat adalah variabel kontrol.'
+  },
+  {
+    id:'sains9', topic:0, level:'lanjutan',
+    q:'Hasil pengukuran panjang suatu benda adalah 12,5 cm. Jika ketelitian penggaris adalah 0,1 cm, maka penulisan hasil pengukuran yang benar beserta ketidakpastiannya adalah...',
+    options:['12,5 cm ± 0,05 cm','12,5 cm ± 0,1 cm','12,50 cm ± 0,05 cm','12,5 cm ± 0,01 cm'],
+    correct:0,
+    exp:'Ketidakpastian pengukuran tunggal adalah setengah dari skala terkecil alat. Skala terkecil 0,1 cm, jadi ketidakpastian = 0,05 cm. Hasil ditulis 12,5 cm ± 0,05 cm.'
+  },
+  {
+    id:'sains10', topic:0, level:'lanjutan',
+    q:'Manakah pernyataan berikut yang PALING tepat tentang hipotesis ilmiah?',
+    options:[
+      'Hipotesis harus selalu benar karena didasarkan pada teori',
+      'Hipotesis adalah dugaan yang belum terbukti dan harus diuji melalui eksperimen',
+      'Hipotesis tidak perlu diuji jika sudah berasal dari peneliti terkenal',
+      'Hipotesis sama dengan kesimpulan akhir penelitian'
+    ],
+    correct:1,
+    exp:'Hipotesis adalah dugaan sementara yang harus diuji kebenarannya melalui eksperimen. Hipotesis bisa terbukti benar atau salah — keduanya adalah hasil ilmiah yang valid.'
+  },
+
+  // ============ 2. ZAT DAN PERUBAHANNYA ============
+  {
+    id:'zat1', topic:1, level:'pemula',
+    q:'Zat dapat berwujud...',
+    options:['Padat dan cair saja','Padat, cair, dan gas','Cair dan gas saja','Padat dan gas saja'],
+    correct:1,
+    exp:'Zat memiliki 3 wujud utama: padat, cair, dan gas. Masing-masing memiliki karakteristik berbeda dalam susunan partikelnya.'
+  },
+  {
+    id:'zat2', topic:1, level:'pemula',
+    q:'Perubahan wujud dari cair menjadi padat disebut...',
+    options:['Mencair','Membeku','Menguap','Menyublim'],
+    correct:1,
+    exp:'Membeku adalah perubahan wujud dari cair menjadi padat (contoh: air menjadi es). Mencair = padat → cair, menguap = cair → gas, menyublim = padat → gas.'
+  },
+  {
+    id:'zat3', topic:1, level:'pemula',
+    q:'Contoh perubahan fisika adalah...',
+    options:['Besi berkarat','Kayu terbakar menjadi arang','Es batu mencair menjadi air','Nasi menjadi basi'],
+    correct:2,
+    exp:'Es mencair adalah perubahan fisika karena hanya berubah wujud (padat → cair), tidak ada zat baru yang terbentuk. Karat, terbakar, dan basi adalah perubahan kimia.'
+  },
+  {
+    id:'zat4', topic:1, level:'menengah',
+    q:'Perbedaan utama antara perubahan fisika dan perubahan kimia adalah...',
+    options:[
+      'Perubahan fisika menghasilkan zat baru, perubahan kimia tidak',
+      'Perubahan fisika tidak menghasilkan zat baru, perubahan kimia menghasilkan zat baru',
+      'Perubahan fisika selalu reversibel, perubahan kimia selalu irreversibel',
+      'Tidak ada perbedaan'
+    ],
+    correct:1,
+    exp:'Perubahan fisika tidak menghasilkan zat baru (hanya berubah wujud/bentuk). Perubahan kimia menghasilkan zat baru dengan sifat yang berbeda.'
+  },
+  {
+    id:'zat5', topic:1, level:'menengah',
+    q:'Jika sebuah benda memiliki massa 200 gram dan volume 50 cm³, berapakah massa jenis (densitas) benda tersebut?',
+    options:['2 g/cm³','4 g/cm³','10 g/cm³','0,25 g/cm³'],
+    correct:1,
+    exp:'Massa jenis (ρ) = massa ÷ volume = 200 g ÷ 50 cm³ = 4 g/cm³.'
+  },
+  {
+    id:'zat6', topic:1, level:'menengah',
+    q:'Mengapa es batu dapat mengapung di air?',
+    options:[
+      'Karena es lebih ringan dari air',
+      'Karena massa jenis es lebih kecil dari massa jenis air',
+      'Karena es memiliki volume yang lebih kecil',
+      'Karena es bersuhu lebih rendah'
+    ],
+    correct:1,
+    exp:'Es mengapung karena massa jenis es (~0,92 g/cm³) lebih kecil dari massa jenis air (1 g/cm³). Ini sifat unik air — pada wujud padat, molekul-molekulnya tersusun lebih renggang.'
+  },
+  {
+    id:'zat7', topic:1, level:'lanjutan',
+    q:'Berdasarkan teori partikel, mengapa gas dapat memenuhi seluruh ruangan yang ditempatinya?',
+    options:[
+      'Karena partikel gas sangat kecil',
+      'Karena partikel gas bergerak sangat bebas dan cepat ke segala arah',
+      'Karena gas tidak memiliki massa',
+      'Karena partikel gas saling tarik-menarik dengan kuat'
+    ],
+    correct:1,
+    exp:'Partikel gas bergerak sangat bebas, cepat, dan acak ke segala arah dengan gaya tarik antarpartikel sangat lemah, sehingga gas mengisi seluruh ruangan.'
+  },
+  {
+    id:'zat8', topic:1, level:'lanjutan',
+    q:'Sebuah balok logam memiliki massa 540 gram dan volume 200 cm³. Saat ditimbang di dalam air, massanya menjadi 340 gram. Gaya apung yang dialami balok adalah...',
+    options:['200 gram','340 gram','540 gram','200 N'],
+    correct:0,
+    exp:'Gaya apung (Archimedes) = berat di udara − berat di air = 540 g − 340 g = 200 gram. Dalam satuan SI: 200 gf (gram-force) atau ~1,96 N.'
+  },
+  {
+    id:'zat9', topic:1, level:'lanjutan',
+    q:'Perhatikan peristiwa berikut:\n(1) Besi berkarat\n(2) Gula dilarutkan dalam air\n(3) Kayu dibakar menjadi abu\n(4) Kapur barus menyublim\n\nYang termasuk perubahan kimia adalah...',
+    options:['(1) dan (2)','(1) dan (3)','(2) dan (4)','(3) dan (4)'],
+    correct:1,
+    exp:'Perubahan kimia: (1) besi berkarat (terbentuk zat baru Fe₂O₃) dan (3) kayu dibakar (terbentuk abu dan gas). (2) gula larut dan (4) kapur barus menyublim adalah perubahan fisika.'
+  },
+
+  // ============ 3. SUHU, KALOR, DAN PEMUAIAN ============
+  {
+    id:'suhu1', topic:2, level:'pemula',
+    q:'Alat untuk mengukur suhu adalah...',
+    options:['Barometer','Termometer','Higrometer','Dinamometer'],
+    correct:1,
+    exp:'Termometer adalah alat ukur suhu. Barometer = tekanan udara, higrometer = kelembaban, dinamometer = gaya.'
+  },
+  {
+    id:'suhu2', topic:2, level:'pemula',
+    q:'Air mendidih pada suhu...',
+    options:['0°C','50°C','100°C','212°C'],
+    correct:2,
+    exp:'Air mendidih pada 100°C pada tekanan 1 atmosfer. 0°C adalah titik beku air, 212°F adalah titik didih dalam skala Fahrenheit.'
+  },
+  {
+    id:'suhu3', topic:2, level:'pemula',
+    q:'Perpindahan kalor tanpa melalui zat perantara disebut...',
+    options:['Konduksi','Konveksi','Radiasi','Evaporasi'],
+    correct:2,
+    exp:'Radiasi adalah perpindahan kalor tanpa medium (contoh: panas matahari sampai ke bumi). Konduksi melalui zat padat, konveksi melalui zat cair/gas.'
+  },
+  {
+    id:'suhu4', topic:2, level:'menengah',
+    q:'Suhu 50°C sama dengan...',
+    options:['100°F','122°F','90°F','50°F'],
+    correct:1,
+    exp:'Konversi: °F = (9/5 × °C) + 32 = (9/5 × 50) + 32 = 90 + 32 = 122°F.'
+  },
+  {
+    id:'suhu5', topic:2, level:'menengah',
+    q:'Mengapa rel kereta api dipasang dengan celah?',
+    options:[
+      'Agar lebih mudah dipasang',
+      'Untuk menghemat biaya pembuatan rel',
+      'Untuk memberi ruang pemuaian saat suhu naik',
+      'Agar kereta tidak tergelincir'
+    ],
+    correct:2,
+    exp:'Rel kereta api memuai saat suhu naik. Celah antar rel memberi ruang untuk pemuaian sehingga rel tidak melengkung atau rusak.'
+  },
+  {
+    id:'suhu6', topic:2, level:'menengah',
+    q:'Kalor yang diperlukan untuk menaikkan suhu 2 kg air sebesar 10°C adalah... (c air = 4.200 J/kg°C)',
+    options:['42.000 J','84.000 J','21.000 J','840 J'],
+    correct:1,
+    exp:'Q = m × c × ΔT = 2 × 4.200 × 10 = 84.000 J (84 kJ).'
+  },
+  {
+    id:'suhu7', topic:2, level:'lanjutan',
+    q:'Sebatang logam panjangnya 100 cm pada suhu 20°C. Jika koefisien muai panjang logam 1,2 × 10⁻⁵/°C, berapakah panjangnya pada suhu 70°C?',
+    options:['100,006 cm','100,06 cm','100,6 cm','106 cm'],
+    correct:1,
+    exp:'ΔL = L₀ × α × ΔT = 100 × 1,2×10⁻⁵ × (70-20) = 100 × 1,2×10⁻⁵ × 50 = 0,06 cm. L = 100 + 0,06 = 100,06 cm.'
+  },
+  {
+    id:'suhu8', topic:2, level:'lanjutan',
+    q:'Logam A dan B memiliki panjang yang sama. Jika dipanaskan dengan kenaikan suhu yang sama, logam A memuai lebih panjang dari logam B. Kesimpulan yang tepat adalah...',
+    options:[
+      'Logam A memiliki massa jenis lebih besar',
+      'Koefisien muai panjang logam A lebih besar dari logam B',
+      'Logam B lebih keras dari logam A',
+      'Logam A lebih berat dari logam B'
+    ],
+    correct:1,
+    exp:'Pemuaian panjang tergantung pada koefisien muai panjang (α). Semakin besar α, semakin besar pemuaian pada kenaikan suhu yang sama.'
+  },
+  {
+    id:'suhu9', topic:2, level:'lanjutan',
+    q:'Es bermassa 500 g bersuhu -10°C ingin diubah menjadi air 20°C. Kalor jenis es = 2.100 J/kg°C, kalor lebur es = 336.000 J/kg, kalor jenis air = 4.200 J/kg°C. Kalor total yang diperlukan adalah...',
+    options:['189.000 J','199.500 J','210.000 J','378.000 J'],
+    correct:1,
+    exp:'3 tahap: (1) es -10°C → 0°C: Q₁ = 0,5 × 2.100 × 10 = 10.500 J. (2) es → air 0°C: Q₂ = 0,5 × 336.000 = 168.000 J. (3) air 0°C → 20°C: Q₃ = 0,5 × 4.200 × 20 = 42.000 J. Total = 10.500 + 168.000 + 42.000 = 220.500 J.'
+  },
+
+  // ============ 4. GERAK DAN GAYA ============
+  {
+    id:'gerak1', topic:3, level:'pemula',
+    q:'Benda dikatakan bergerak jika...',
+    options:[
+      'Benda berpindah tempat dari satu titik ke titik lain',
+      'Benda berubah warna',
+      'Benda berubah suhu',
+      'Benda diam di tempat'
+    ],
+    correct:0,
+    exp:'Gerak adalah perubahan posisi benda dari suatu titik acuan ke titik acuan lainnya.'
+  },
+  {
+    id:'gerak2', topic:3, level:'pemula',
+    q:'Gaya dapat menyebabkan benda...',
+    options:['Hanya bergerak','Hanya diam','Bergerak, berhenti, atau berubah bentuk','Hanya berubah warna'],
+    correct:2,
+    exp:'Gaya dapat: membuat benda bergerak, menghentikan gerak, mengubah arah, atau mengubah bentuk benda.'
+  },
+  {
+    id:'gerak3', topic:3, level:'pemula',
+    q:'Alat untuk mengukur gaya adalah...',
+    options:['Termometer','Dinamometer','Barometer','Speedometer'],
+    correct:1,
+    exp:'Dinamometer (neraca pegas) adalah alat ukur gaya. Termometer = suhu, barometer = tekanan, speedometer = kecepatan.'
+  },
+  {
+    id:'gerak4', topic:3, level:'menengah',
+    q:'Seorang anak berlari sejauh 120 meter dalam waktu 30 detik. Berapakah kelajuannya?',
+    options:['2 m/s','3 m/s','4 m/s','5 m/s'],
+    correct:2,
+    exp:'Kelajuan = jarak ÷ waktu = 120 m ÷ 30 s = 4 m/s.'
+  },
+  {
+    id:'gerak5', topic:3, level:'menengah',
+    q:'Hukum I Newton juga dikenal sebagai...',
+    options:['Hukum aksi-reaksi','Hukum kelembaman (inersia)','Hukum percepatan','Hukum gravitasi'],
+    correct:1,
+    exp:'Hukum I Newton (inersia/kelembaman): benda cenderung mempertahankan keadaannya — diam tetap diam, bergerak tetap bergerak dengan kecepatan konstan.'
+  },
+  {
+    id:'gerak6', topic:3, level:'menengah',
+    q:'Semakin besar massa suatu benda, maka...',
+    options:[
+      'Semakin kecil gaya gravitasi yang bekerja',
+      'Semakin besar inersia (kelembaman) benda',
+      'Semakin cepat benda bergerak',
+      'Semakin kecil berat benda'
+    ],
+    correct:1,
+    exp:'Inersia (kecenderungan benda mempertahankan keadaan) sebanding dengan massa. Benda bermassa besar lebih sulit diubah keadaannya.'
+  },
+  {
+    id:'gerak7', topic:3, level:'lanjutan',
+    q:'Sebuah benda bermassa 5 kg didorong dengan gaya 20 N. Berapakah percepatan yang dialami benda? (anggap tidak ada gesekan)',
+    options:['2 m/s²','4 m/s²','10 m/s²','100 m/s²'],
+    correct:1,
+    exp:'Hukum II Newton: F = m × a → a = F/m = 20 N / 5 kg = 4 m/s².'
+  },
+  {
+    id:'gerak8', topic:3, level:'lanjutan',
+    q:'Saat kita berjalan, kaki mendorong tanah ke belakang. Menurut Hukum III Newton, tanah akan...',
+    options:[
+      'Tidak memberikan reaksi apapun',
+      'Mendorong kaki ke depan dengan gaya yang sama besar',
+      'Menarik kaki ke bawah',
+      'Mendorong kaki ke belakang'
+    ],
+    correct:1,
+    exp:'Hukum III Newton (aksi-reaksi): jika kaki mendorong tanah ke belakang (aksi), tanah mendorong kaki ke depan dengan gaya sama besar dan berlawanan arah (reaksi).'
+  },
+  {
+    id:'gerak9', topic:3, level:'lanjutan',
+    q:'Sebuah mobil bermassa 1.000 kg bergerak dengan kecepatan 20 m/s. Tiba-tiba sopir mengerem dan mobil berhenti dalam 5 detik. Gaya pengereman yang bekerja adalah...',
+    options:['2.000 N','4.000 N','5.000 N','20.000 N'],
+    correct:1,
+    exp:'Perlambatan: a = Δv/Δt = (0-20)/5 = -4 m/s². Gaya: F = m × a = 1.000 × 4 = 4.000 N (tanda negatif menunjukkan arah berlawanan gerak).'
+  },
+
+  // ============ 5. KARAKTERISTIK DAN KLASIFIKASI MAKHLUK HIDUP ============
+  {
+    id:'hidup1', topic:4, level:'pemula',
+    q:'Berikut ini yang BUKAN ciri-ciri makhluk hidup adalah...',
+    options:['Bergerak','Bernapas','Dapat terbang','Berkembang biak'],
+    correct:2,
+    exp:'Ciri makhluk hidup: bergerak, bernapas, tumbuh, berkembang biak, memerlukan makanan, peka terhadap rangsang, dan mengeluarkan zat sisa. "Dapat terbang" bukan ciri umum — banyak makhluk hidup tidak bisa terbang.'
+  },
+  {
+    id:'hidup2', topic:4, level:'pemula',
+    q:'Makhluk hidup dikelompokkan berdasarkan...',
+    options:['Warna saja','Persamaan ciri-ciri','Ukuran tubuh','Tempat tinggal'],
+    correct:1,
+    exp:'Klasifikasi makhluk hidup didasarkan pada persamaan ciri-ciri (morfologi, anatomi, fisiologi, dan genetik).'
+  },
+  {
+    id:'hidup3', topic:4, level:'pemula',
+    q:'Kingdom yang mencakup hewan adalah...',
+    options:['Plantae','Animalia','Fungi','Monera'],
+    correct:1,
+    exp:'Animalia adalah kingdom hewan. Plantae = tumbuhan, Fungi = jamur, Monera = bakteri.'
+  },
+  {
+    id:'hidup4', topic:4, level:'menengah',
+    q:'Urutan taksonomi dari kelompok terbesar ke terkecil yang benar adalah...',
+    options:[
+      'Kingdom → Filum → Kelas → Ordo → Famili → Genus → Spesies',
+      'Spesies → Genus → Famili → Ordo → Kelas → Filum → Kingdom',
+      'Kingdom → Kelas → Filum → Ordo → Famili → Genus → Spesies',
+      'Filum → Kingdom → Kelas → Ordo → Famili → Spesies → Genus'
+    ],
+    correct:0,
+    exp:'Urutan taksonomi dari terbesar: Kingdom (kerajaan) → Filum → Kelas → Ordo (bangsa) → Famili (suku) → Genus (marga) → Spesies (jenis). Mnemonik: "Kita Pakai Kacamata Orang Filipina Gemar Sekali."'
+  },
+  {
+    id:'hidup5', topic:4, level:'menengah',
+    q:'Perbedaan utama antara tumbuhan monokotil dan dikotil adalah...',
+    options:[
+      'Monokotil berkayu, dikotil tidak',
+      'Monokotil berakar serabut, dikotil berakar tunggang',
+      'Monokotil berdaun lebar, dikotil berdaun sempit',
+      'Monokotil berbunga, dikotil tidak'
+    ],
+    correct:1,
+    exp:'Monokotil: akar serabut, tulang daun sejajar, biji berkeping satu. Dikotil: akar tunggang, tulang daun menjari/menyirip, biji berkeping dua.'
+  },
+  {
+    id:'hidup6', topic:4, level:'menengah',
+    q:'Jamur (Fungi) dimasukkan ke kingdom tersendiri karena...',
+    options:[
+      'Jamur tidak bergerak',
+      'Jamur tidak memiliki klorofil dan dinding selnya berbeda',
+      'Jamur hidup di tempat lembab',
+      'Jamur berkembang biak dengan spora'
+    ],
+    correct:1,
+    exp:'Jamur tidak memiliki klorofil (tidak bisa berfotosintesis) dan dinding selnya mengandung kitin, bukan selulosa seperti tumbuhan. Ini alasan utama Fungi jadi kingdom tersendiri.'
+  },
+  {
+    id:'hidup7', topic:4, level:'lanjutan',
+    q:'Kunci determinasi adalah...',
+    options:[
+      'Alat untuk membunuh serangga',
+      'Petunjuk untuk mengidentifikasi makhluk hidup berdasarkan ciri-ciri',
+      'Kunci laboratorium biologi',
+      'Nama ilmiah suatu organisme'
+    ],
+    correct:1,
+    exp:'Kunci determinasi (dichotomous key) adalah serangkaian pernyataan bercabang yang membantu mengidentifikasi makhluk hidup berdasarkan ciri-ciri morfologinya.'
+  },
+  {
+    id:'hidup8', topic:4, level:'lanjutan',
+    q:'Seekor hewan memiliki ciri: tubuh berbulu, berkembang biak dengan bertelur, memiliki paruh, dan berjalan dengan dua kaki. Hewan ini termasuk kelas...',
+    options:['Mammalia','Reptilia','Aves','Amphibia'],
+    correct:2,
+    exp:'Ciri-ciri tersebut khas Aves (burung): berbulu, bertelur, berparuh, dan bipedal (berjalan dua kaki). Mammalia berambut dan menyusui, Reptilia bersisik.'
+  },
+  {
+    id:'hidup9', topic:4, level:'lanjutan',
+    q:'Keanekaragaman jenis (spesies) dalam satu ekosistem menunjukkan...',
+    options:[
+      'Keanekaragaman genetik',
+      'Keanekaragaman hayati tingkat ekosistem',
+      'Keanekaragaman hayati tingkat jenis',
+      'Keanekaragaman morfologi'
+    ],
+    correct:2,
+    exp:'Keanekaragaman hayati tingkat jenis (spesies) mengacu pada variasi berbagai jenis/spesies makhluk hidup dalam suatu ekosistem. Tingkat gen = variasi dalam satu spesies, tingkat ekosistem = variasi habitat.'
+  },
+
+  // ============ 6. EKOLOGI DAN PELESTARIAN LINGKUNGAN ============
+  {
+    id:'eko1', topic:5, level:'pemula',
+    q:'Sekumpulan makhluk hidup sejenis yang hidup di suatu daerah disebut...',
+    options:['Ekosistem','Populasi','Komunitas','Individu'],
+    correct:1,
+    exp:'Populasi adalah sekumpulan makhluk hidup sejenis (satu spesies) di suatu daerah. Komunitas = kumpulan beberapa populasi. Ekosistem = komunitas + lingkungannya.'
+  },
+  {
+    id:'eko2', topic:5, level:'pemula',
+    q:'Contoh rantai makanan yang benar adalah...',
+    options:[
+      'Rumput → Belalang → Katak → Ular → Elang',
+      'Elang → Ular → Katak → Belalang → Rumput',
+      'Rumput → Katak → Belalang → Ular → Elang',
+      'Belalang → Rumput → Katak → Ular → Elang'
+    ],
+    correct:0,
+    exp:'Rantai makanan dimulai dari produsen (rumput) → konsumen I (belalang/herbivor) → konsumen II (katak) → konsumen III (ular) → konsumen puncak (elang).'
+  },
+  {
+    id:'eko3', topic:5, level:'pemula',
+    q:'Tumbuhan hijau disebut produsen karena...',
+    options:[
+      'Memakan hewan lain',
+      'Dapat membuat makanan sendiri melalui fotosintesis',
+      'Hidup di air',
+      'Memiliki akar yang kuat'
+    ],
+    correct:1,
+    exp:'Tumbuhan hijau disebut produsen karena mampu berfotosintesis — mengubah energi matahari menjadi makanan (glukosa) yang menjadi sumber energi bagi organisme lain.'
+  },
+  {
+    id:'eko4', topic:5, level:'menengah',
+    q:'Hubungan antara dua organisme yang saling menguntungkan disebut...',
+    options:['Parasitisme','Komensalisme','Mutualisme','Predasi'],
+    correct:2,
+    exp:'Mutualisme: hubungan saling menguntungkan (contoh: lebah dan bunga — lebah dapat nektar, bunga terbantu penyerbukan). Parasitisme: satu untung, satu rugi. Komensalisme: satu untung, satu tidak terpengaruh.'
+  },
+  {
+    id:'eko5', topic:5, level:'menengah',
+    q:'Dampak negatif penebangan hutan secara liar adalah...',
+    options:[
+      'Meningkatkan kesuburan tanah',
+      'Menyebabkan banjir dan tanah longsor',
+      'Menambah populasi hewan',
+      'Memperbaiki kualitas udara'
+    ],
+    correct:1,
+    exp:'Penebangan liar menyebabkan: hilangnya kemampuan tanah menyerap air (banjir), erosi/tanah longsor, hilangnya habitat, dan berkurangnya penyerapan CO₂.'
+  },
+  {
+    id:'eko6', topic:5, level:'menengah',
+    q:'Dalam suatu ekosistem, bakteri dan jamur berperan sebagai...',
+    options:['Produsen','Konsumen I','Konsumen II','Dekomposer (pengurai)'],
+    correct:3,
+    exp:'Dekomposer/pengurai (bakteri dan jamur) menguraikan sisa-sisa makhluk hidup mati menjadi zat-zat anorganik yang dapat digunakan kembali oleh produsen.'
+  },
+  {
+    id:'eko7', topic:5, level:'lanjutan',
+    q:'Piramida ekologi yang menunjukkan jumlah energi pada setiap tingkat trofik disebut...',
+    options:['Piramida jumlah','Piramida biomassa','Piramida energi','Piramida makanan'],
+    correct:2,
+    exp:'Piramida energi menunjukkan jumlah energi yang tersedia pada setiap tingkat trofik. Energi berkurang sekitar 90% setiap naik tingkat trofik (hukum 10%).'
+  },
+  {
+    id:'eko8', topic:5, level:'lanjutan',
+    q:'Eutrofikasi pada perairan disebabkan oleh...',
+    options:[
+      'Kekurangan oksigen di air',
+      'Masukan nutrisi berlebih (pupuk) dari daratan yang menyebabkan ledakan populasi alga',
+      'Terlalu banyak ikan',
+      'Suhu air yang terlalu tinggi'
+    ],
+    correct:1,
+    exp:'Eutrofikasi: masuknya nutrisi berlebih (terutama fosfat dan nitrat dari pupuk/deterjen) ke perairan → ledakan alga (blooming) → saat alga mati, dekomposisi menghabiskan oksigen → kematian biota air.'
+  },
+  {
+    id:'eko9', topic:5, level:'lanjutan',
+    q:'Dalam upaya konservasi, kawasan yang ditujukan untuk perlindungan sistem penyangga kehidupan disebut...',
+    options:['Cagar alam','Suaka margasatwa','Taman nasional','Taman hutan raya'],
+    correct:0,
+    exp:'Cagar alam: kawasan perlindungan sistem penyangga kehidupan, dengan ciri khas ekosistem yang perlu dilindungi untuk tujuan penelitian dan pendidikan. Suaka margasatwa khusus untuk perlindungan satwa.'
+  },
+
+  // ============ 7. BUMI DAN TATA SURYA ============
+  {
+    id:'bumi1', topic:6, level:'pemula',
+    q:'Planet terdekat dengan Matahari adalah...',
+    options:['Venus','Bumi','Merkurius','Mars'],
+    correct:2,
+    exp:'Urutan planet dari Matahari: Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus.'
+  },
+  {
+    id:'bumi2', topic:6, level:'pemula',
+    q:'Rotasi bumi menyebabkan...',
+    options:['Pergantian musim','Terjadinya siang dan malam','Gerak semu tahunan matahari','Perubahan fase bulan'],
+    correct:1,
+    exp:'Rotasi bumi (perputaran bumi pada sumbunya) menyebabkan terjadinya siang dan malam. Revolusi bumi mengelilingi matahari menyebabkan pergantian musim.'
+  },
+  {
+    id:'bumi3', topic:6, level:'pemula',
+    q:'Planet yang dikenal sebagai "Bintang Kejora" adalah...',
+    options:['Mars','Jupiter','Venus','Saturnus'],
+    correct:2,
+    exp:'Venus sering disebut Bintang Kejora atau Bintang Senja karena tampak sangat terang dari Bumi, terutama saat fajar atau senja.'
+  },
+  {
+    id:'bumi4', topic:6, level:'menengah',
+    q:'Gerhana matahari terjadi ketika...',
+    options:[
+      'Bumi berada di antara Matahari dan Bulan',
+      'Bulan berada di antara Matahari dan Bumi',
+      'Matahari berada di antara Bumi dan Bulan',
+      'Bumi, Bulan, dan Matahari membentuk segitiga'
+    ],
+    correct:1,
+    exp:'Gerhana matahari: Bulan berada di antara Matahari dan Bumi dalam satu garis lurus, sehingga bayangan Bulan jatuh ke Bumi dan menghalangi cahaya Matahari.'
+  },
+  {
+    id:'bumi5', topic:6, level:'menengah',
+    q:'Revolusi bumi mengelilingi matahari membutuhkan waktu sekitar...',
+    options:['24 jam','30 hari','365,25 hari','7 hari'],
+    correct:2,
+    exp:'Revolusi bumi (satu kali mengelilingi Matahari) membutuhkan waktu 365,25 hari (1 tahun). Rotasi bumi (satu kali putaran pada sumbu) membutuhkan 24 jam.'
+  },
+  {
+    id:'bumi6', topic:6, level:'menengah',
+    q:'Planet terbesar dalam tata surya adalah...',
+    options:['Saturnus','Jupiter','Neptunus','Uranus'],
+    correct:1,
+    exp:'Jupiter adalah planet terbesar dengan diameter sekitar 143.000 km — 11 kali diameter Bumi. Saturnus terkenal dengan cincinnya.'
+  },
+  {
+    id:'bumi7', topic:6, level:'lanjutan',
+    q:'Pasang naik dan pasang surut air laut terutama disebabkan oleh...',
+    options:[
+      'Rotasi bumi',
+      'Gaya gravitasi Bulan dan Matahari terhadap Bumi',
+      'Angin laut',
+      'Pemanasan global'
+    ],
+    correct:1,
+    exp:'Pasang surut air laut terutama disebabkan oleh gaya gravitasi Bulan (dan Matahari). Gravitasi Bulan menarik massa air laut, menciptakan tonjolan air di sisi yang menghadap Bulan.'
+  },
+  {
+    id:'bumi8', topic:6, level:'lanjutan',
+    q:'Mengapa di khatulistiwa tidak mengalami empat musim seperti di Eropa?',
+    options:[
+      'Karena khatulistiwa lebih dekat ke Matahari',
+      'Karena kemiringan sumbu bumi tidak mempengaruhi daerah khatulistiwa secara signifikan',
+      'Karena khatulistiwa lebih tinggi dari permukaan laut',
+      'Karena khatulistiwa dikelilingi gunung'
+    ],
+    correct:1,
+    exp:'Daerah khatulistiwa mendapat penyinaran matahari yang relatif tetap sepanjang tahun karena kemiringan sumbu bumi (23,5°) tidak mengubah sudut datang sinar matahari secara signifikan di ekuator.'
+  },
+  {
+    id:'bumi9', topic:6, level:'lanjutan',
+    q:'Benda langit yang disebut "bintang jatuh" sebenarnya adalah...',
+    options:[
+      'Bintang yang jatuh dari langit',
+      'Meteoroid yang terbakar saat memasuki atmosfer bumi',
+      'Komet yang melintas dekat bumi',
+      'Satelit buatan yang jatuh'
+    ],
+    correct:1,
+    exp:'"Bintang jatuh" adalah meteor: meteoroid (batuan luar angkasa) yang memasuki atmosfer bumi, bergesekan dengan udara, dan terbakar sehingga menghasilkan cahaya.'
+  }
+];
+
+// ============================================================
+// TOPICS
+// ============================================================
+const TOPICS = [
+  { id:'sains', name:'Hakikat Ilmu Sains dan Metode Ilmiah', emoji:'🔬', desc:'Pengukuran, metode ilmiah, percobaan' },
+  { id:'zat', name:'Zat dan Perubahannya', emoji:'🧊', desc:'Wujud zat, perubahan fisika/kimia, kerapatan' },
+  { id:'suhu', name:'Suhu, Kalor, dan Pemuaian', emoji:'🌡️', desc:'Suhu, kalor, pemuaian, perpindahan kalor' },
+  { id:'gerak', name:'Gerak dan Gaya', emoji:'🏃', desc:'Gerak, gaya, Hukum Newton' },
+  { id:'hidup', name:'Karakteristik dan Klasifikasi Makhluk Hidup', emoji:'🧬', desc:'Ciri hidup, klasifikasi, keanekaragaman' },
+  { id:'ekologi', name:'Ekologi dan Pelestarian Lingkungan', emoji:'🌿', desc:'Ekosistem, rantai makanan, konservasi' },
+  { id:'bumi', name:'Bumi dan Tata Surya', emoji:'🌍', desc:'Tata surya, rotasi, revolusi, gerhana' }
+];
+
+const LEVELS = {
+  pemula: { icon:'🌱', label:'Pemula', desc:'Dasar & definisi' },
+  menengah: { icon:'🔥', label:'Menengah', desc:'Aplikasi & konsep' },
+  lanjutan: { icon:'💎', label:'Lanjutan', desc:'Analisis & hitungan' }
+};
+
+const LEVEL_ORDER = ['pemula','menengah','lanjutan'];
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  currentTopic: 0,
+  currentLevel: null,
+  questions: [],
+  index: 0,
+  score: 0,
+  answered: false,
+  selectedOpt: null,
+  results: [],
+  topicResults: {}
+};
+
+// ============================================================
+// INIT
+// ============================================================
+function init(){
+  const grid = document.getElementById('topicGrid');
+  TOPICS.forEach((t,i)=>{
+    const count = QUESTIONS.filter(q=>q.topic===i).length;
+    const pem = QUESTIONS.filter(q=>q.topic===i&&q.level==='pemula').length;
+    const men = QUESTIONS.filter(q=>q.topic===i&&q.level==='menengah').length;
+    const lan = QUESTIONS.filter(q=>q.topic===i&&q.level==='lanjutan').length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.innerHTML = `
+      <div class="emoji">${t.emoji}</div>
+      <div class="name">${t.name}</div>
+      <div class="count">${count} soal · 🌱${pem} 🔥${men} 💎${lan}</div>`;
+    card.onclick = ()=>openTopic(i);
+    grid.appendChild(card);
+  });
+}
+
+function goHome(){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('homeScreen').classList.add('active');
+}
+
+// ============================================================
+// TOPIC SCREEN
+// ============================================================
+function openTopic(idx){
+  state.currentTopic = idx;
+  state.currentLevel = null;
+  const t = TOPICS[idx];
+  document.getElementById('topicTitle').textContent = t.emoji+' '+t.name;
+  
+  const qs = QUESTIONS.filter(q=>q.topic===idx);
+  const byLevel = {};
+  LEVEL_ORDER.forEach(l=>{byLevel[l]=qs.filter(q=>q.level===l).length});
+  document.getElementById('topicSub').textContent = `Total ${qs.length} soal · 🌱${byLevel.pemula} Pemula · 🔥${byLevel.menengah} Menengah · 💎${byLevel.lanjutan} Lanjutan`;
+  
+  const lg = document.getElementById('levelGrid');
+  lg.innerHTML = '';
+  LEVEL_ORDER.forEach(l=>{
+    const n = byLevel[l];
+    const info = LEVELS[l];
+    const btn = document.createElement('div');
+    btn.className = `level-btn ${l}`;
+    btn.innerHTML = `<div class="icon">${info.icon}</div><div class="lbl">${info.label}</div><div class="desc">${info.desc}<br>${n} soal</div>`;
+    btn.onclick = ()=>{
+      if(n===0) return;
+      document.querySelectorAll('.level-btn').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');
+      startQuiz(idx, l);
+    };
+    lg.appendChild(btn);
+  });
+  
+  // Show past results if any
+  const key = `ipa7_${idx}`;
+  const saved = localStorage.getItem(key);
+  const statsEl = document.getElementById('topicStats');
+  if(saved){
+    const d = JSON.parse(saved);
+    statsEl.innerHTML = `📊 Skor terakhir: <strong>${d.score}/${d.total}</strong> (${Math.round(d.score/d.total*100)}%) — ${d.date}`;
+  } else {
+    statsEl.innerHTML = 'Belum ada riwayat';
+  }
+  
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('topicScreen').classList.add('active');
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+function startQuiz(topicIdx, level){
+  const qs = QUESTIONS.filter(q=>q.topic===topicIdx && q.level===level);
+  if(qs.length===0) return;
+  
+  state.questions = shuffle(qs);
+  state.index = 0;
+  state.score = 0;
+  state.results = [];
+  state.currentLevel = level;
+  
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('quizScreen').classList.add('active');
+  showQuestion();
+}
+
+function showQuestion(){
+  const q = state.questions[state.index];
+  state.answered = false;
+  state.selectedOpt = null;
+  
+  const total = state.questions.length;
+  document.getElementById('quizInfo').textContent = `${state.index+1}/${total} · ✅${state.score}`;
+  document.getElementById('progressFill').style.width = `${(state.index/total)*100}%`;
+  
+  const area = document.getElementById('questionArea');
+  const lvl = LEVELS[q.level]||LEVELS.pemula;
+  area.innerHTML = `
+    <div class="question-card">
+      <div class="badge ${q.level}">${lvl.icon} ${lvl.label}</div>
+      <div class="q">${q.q}</div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="explanation" id="explanation">${q.exp}</div>
+      <button class="btn-next" id="btnNext" disabled>Lanjut →</button>
+    </div>`;
+  
+  const container = document.getElementById('optionsContainer');
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt,i)=>{
+    const el = document.createElement('div');
+    el.className = 'option';
+    el.textContent = letters[i]+'. '+opt;
+    el.onclick = ()=>selectOption(i);
+    el.dataset.idx = i;
+    container.appendChild(el);
+  });
+  
+  document.getElementById('btnNext').onclick = nextQuestion;
+}
+
+function selectOption(idx){
+  if(state.answered) return;
+  const q = state.questions[state.index];
+  const opts = document.querySelectorAll('.option');
+  
+  state.answered = true;
+  state.selectedOpt = idx;
+  
+  opts.forEach((el,i)=>{
+    el.classList.add('disabled');
+    if(i===q.correct) el.classList.add('correct');
+    if(i===idx && idx!==q.correct) el.classList.add('wrong');
+    if(i===idx) el.classList.add('selected');
+  });
+  
+  const correct = idx===q.correct;
+  if(correct) state.score++;
+  state.results.push({question:q, userAnswer:idx, correct});
+  
+  document.getElementById('explanation').classList.add('show');
+  const btn = document.getElementById('btnNext');
+  btn.disabled = false;
+  btn.className = 'btn-next ready';
+}
+
+function nextQuestion(){
+  state.index++;
+  if(state.index >= state.questions.length){
+    showResult();
+  } else {
+    showQuestion();
+  }
+}
+
+function confirmExit(){
+  if(confirm('Keluar dari kuis? Skor tidak akan disimpan.')){
+    const t = state.currentTopic;
+    openTopic(t);
+  }
+}
+
+// ============================================================
+// RESULT
+// ============================================================
+function showResult(){
+  const total = state.questions.length;
+  const score = state.score;
+  const pct = Math.round(score/total*100);
+  
+  document.getElementById('resultScore').textContent = score;
+  document.getElementById('resultTotal').textContent = total;
+  
+  let grade, gradeClass;
+  if(pct>=85){grade='🌟 Istimewa! A'; gradeClass='A';}
+  else if(pct>=70){grade='👍 Baik! B'; gradeClass='B';}
+  else if(pct>=50){grade='💪 Cukup. C'; gradeClass='C';}
+  else{grade='📚 Perlu belajar lagi. D'; gradeClass='D';}
+  
+  const gEl = document.getElementById('resultGrade');
+  gEl.textContent = grade;
+  gEl.className = 'grade '+gradeClass;
+  
+  // Breakdown by level
+  const byLevel = {};
+  state.results.forEach(r=>{
+    const l = r.question.level;
+    if(!byLevel[l]) byLevel[l]={total:0, correct:0};
+    byLevel[l].total++;
+    if(r.correct) byLevel[l].correct++;
+  });
+  
+  const bd = document.getElementById('resultBreakdown');
+  bd.innerHTML = '<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--soft)">Rincian per Level</div>';
+  LEVEL_ORDER.forEach(l=>{
+    const d = byLevel[l];
+    if(!d) return;
+    const p = Math.round(d.correct/d.total*100);
+    const info = LEVELS[l];
+    bd.innerHTML += `<div class="row"><span class="level">${info.icon} ${info.label}</span><span class="val">${d.correct}/${d.total} (${p}%)</span></div>`;
+  });
+  
+  // Save to localStorage
+  const key = `ipa7_${state.currentTopic}`;
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('id-ID', {day:'numeric',month:'short',year:'numeric'});
+  localStorage.setItem(key, JSON.stringify({score, total, date:dateStr, level:state.currentLevel}));
+  
+  // Hide review area initially
+  document.getElementById('reviewArea').innerHTML = '';
+  
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('resultScreen').classList.add('active');
+}
+
+function retryWrong(){
+  const wrong = state.results.filter(r=>!r.correct).map(r=>r.question);
+  if(wrong.length===0){
+    alert('Semua jawaban benar! 🎉 Tidak ada yang perlu diulang.');
+    return;
+  }
+  state.questions = shuffle(wrong);
+  state.index = 0;
+  state.score = 0;
+  state.results = [];
+  
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('quizScreen').classList.add('active');
+  showQuestion();
+}
+
+function showReview(){
+  const area = document.getElementById('reviewArea');
+  if(area.innerHTML !== ''){
+    area.innerHTML = '';
+    return;
+  }
+  const letters = ['A','B','C','D'];
+  let html = '<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--soft);margin-top:8px">📋 Review Jawaban</div>';
+  state.results.forEach((r,i)=>{
+    const q = r.question;
+    const lvl = LEVELS[q.level]||LEVELS.pemula;
+    html += `
+      <div class="review-item">
+        <div class="rq">${i+1}. ${q.q} <span class="rbadge" style="background:${q.level==='pemula'?'#4CAF5033':q.level==='menengah'?'#FFB74D33':'#e5393533'};color:${q.level==='pemula'?'var(--green)':q.level==='menengah'?'var(--orange)':'var(--red)'}">${lvl.icon}</span></div>
+        <div class="rans ${r.correct?'correct':'wrong'}">Jawabanmu: ${letters[r.userAnswer]}. ${q.options[r.userAnswer]} ${r.correct?'✅':'❌'}</div>
+        <div class="rans correct">Jawaban benar: ${letters[q.correct]}. ${q.options[q.correct]}</div>
+        <div class="rexp show">${q.exp}</div>
+      </div>`;
+  });
+  area.innerHTML = html;
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+// ============================================================
+// GO!
+// ============================================================
+init();
+</script>
+</body>
+</html>
